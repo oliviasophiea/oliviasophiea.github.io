@@ -1,6 +1,6 @@
 /* Losse fotolijstjes: toevoegen, kopiëren/plakken, dupliceren, verslepen, draaien, formaat, stijl, verwijderen. */
 (function(){
-var KEY='st-frames-'+location.pathname.split('/').pop();
+var KEY='st-frames-'+window.PAGE_ID;
 var items=[];try{items=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
 var STY=['white','blue','sage','pink','none'];
 var css=document.createElement('style');
@@ -76,7 +76,7 @@ var it={id:uid(),w:c.w,h:c.h,r:c.r,s:c.s,z:maxZ()+1};if(c.alphaFor)it.alphaFor=c
 if(c.src)it.src=c.src;
 if(atView){it.x=-it.w/2;it.y=scrollY+innerHeight/2-it.h/2}else{it.x=c.x+30;it.y=c.y+30}
 items.push(it);save();var el=build(it);select(el);toast(c.src?'Gekopieerd met foto':'Nieuw fotolijstje toegevoegd');return el}
-var HKEY='st-hidden-'+location.pathname.split('/').pop(),hidden=[];try{hidden=JSON.parse(localStorage.getItem(HKEY))||[]}catch(e){}
+var HKEY='st-hidden-'+window.PAGE_ID,hidden=[];try{hidden=JSON.parse(localStorage.getItem(HKEY))||[]}catch(e){}
 function saveH(){try{localStorage.setItem(HKEY,JSON.stringify(hidden))}catch(e){}updRestore()}
 var restoreB;function updRestore(){if(restoreB)restoreB.style.display=hidden.length?'':'none'}
 function hideMv(el,noUndo){el.style.visibility='hidden';el.style.pointerEvents='none';if(sel===el)sel=null;if(!noUndo){var k=el.dataset.mv;pushUndo(function(){hidden=hidden.filter(function(x){return x!==k});el.style.visibility='';el.style.pointerEvents='';saveH()})}}

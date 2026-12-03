@@ -275,9 +275,9 @@ image-slot::part(frame),image-slot::part(ring){border-radius:0!important}
 <body>
 <header class="nav scal-b">
 <div class="nav-in">
-<nav class="nav-l"><a class="lk" href="Olivia - Strik.html#hero">Home</a><a class="lk" href="Olivia - Strik.html#about">Over mij</a><a class="lk" href="Olivia - Strik.html#skills">Skills</a></nav>
-<a href="Olivia - Strik.html#hero" class="logo"><span class="disp">Olivia Sophia</span><span class="scr">Interieur styling</span></a>
-<nav class="nav-r"><a class="lk" href="Olivia - Strik Projecten.html">Werk</a><a class="lk" href="Olivia - Strik.html#contact">Contact</a></nav>
+<nav class="nav-l"><a class="lk" href="/#hero">Home</a><a class="lk" href="/#about">Over mij</a><a class="lk" href="/#skills">Skills</a></nav>
+<a href="/#hero" class="logo"><span class="disp">Olivia Sophia</span><span class="scr">Interieur styling</span></a>
+<nav class="nav-r"><a class="lk" href="/projecten">Werk</a><a class="lk" href="/#contact">Contact</a></nav>
 </div>
 </header>
 <main id="pj"></main>
@@ -332,7 +332,7 @@ var KEYS=Object.keys(PROJ),id=window.PROJ_ID;if(!PROJ[id])id=KEYS[0];
 var p=PROJ[id],k=KEYS.indexOf(id),prev=KEYS[(k-1+KEYS.length)%KEYS.length],next=KEYS[(k+1)%KEYS.length];
 document.title=p.t+' — Olivia Sophia';
 function S(n,ph){return '<div class="ph"><image-slot id="st-pj-'+id+'-'+n+'" placeholder="'+ph+'" fit="cover"></image-slot></div>'}
-var FN={"noort61":"Project - Studio Noort61.html","buitenkamer":"Project - De Buitenkamer.html","mout":"Project - Mout Hilversum.html","fortwachter":"Project - De Fortwachter.html","moodboards":"Project - Moodboards - Grafisch.html","etalage":"Project - Moodboards - Grafisch.html","kleurstudie":"Project - Moodboards - Grafisch.html"};function L(u){return FN[u]}
+var FN={"noort61":"/studio-noort61","buitenkamer":"/de-buitenkamer","mout":"/mout-hilversum","fortwachter":"/de-fortwachter","moodboards":"/moodboards-grafisch","etalage":"/moodboards-grafisch","kleurstudie":"/moodboards-grafisch"};function L(u){return FN[u]}
 /* verborgen werken en lege vakken: haal een regel uit OFF weg om het terug te zetten */
 var OFF={'moodboards-h4':1/* Harry Potter */,'kleurstudie-h1':1/* Barocco */,'kleurstudie-h4':1/* wandel-/fotoroute */,'kleurstudie-h2':1/* Trend reports: geen foto */,'etalage-h4':1/* De Buitenkamer toelichting: geen foto */,'etalage-h5':1/* leeg */,'etalage-v':1/* staande foto's bij schetsen: leeg */,'kleurstudie-h3':1/* Denim days: staat nu bij Moodboards als h6 */,'kleurstudie-h5':1/* Thuis op Schaal */};
 var NH={moodboards:6};/* aantal liggende werken per groep (standaard 5); moodboards heeft er 6 sinds Denim days erbij staat */
@@ -341,9 +341,9 @@ o+='<section class="mb-vert'+(OFF[src+'-v']?' is-off':'')+'"><h2 class="mb-t ed"
 return o+'</div></section>'}
 var GS=[['moodboards','01','Moodboards','gevoel vangen in beeld','','moodboard'],['etalage','02','Schetsen','van eerste lijn tot idee','','schets'],['kleurstudie','03','Overig grafisch werk','Adobe &amp; 3D','Grafische opdrachten uit al mijn vakken, van Burgerschap tot projectwerk.','werk']];
 function GSEC(g){return '<section class="gsec" id="g-'+g[0]+'" data-src="'+g[0]+'"><div class="wrap g-head"><span class="num">'+g[1]+'</span><h2><span class="disp">'+g[2]+'</span></h2><span class="scr">'+g[3]+'</span>'+(g[4]?'<p class="small">'+g[4]+'</p>':'')+'</div><div class="wrap mb-list">'+MB(g[0],g[5])+'</div></section>'}
-if(id==='moodboards'){document.getElementById('pj').innerHTML='<section class="pj-hero"><div class="crumbs"><a href="Olivia - Strik Projecten.html">Projecten</a><span>/</span><span>Grafisch</span><span>/</span><span class="jr">Leerjaar 1 &amp; 2</span></div><span class="scr">beeld, schets &amp; vormgeving</span><h1><span class="disp">Moodboards &amp; Grafisch</span></h1><p class="small pj-desc">Moodboards, schetsen en grafische opdrachten uit al mijn vakken.</p><nav class="g-nav">'+GS.map(function(g){return '<a href="#g-'+g[0]+'">'+g[2]+'</a>'}).join('')+'</nav></section>'+GS.map(GSEC).join('')+'<nav class="wrap pj-next"><a class="n" href="'+L(prev)+'"><small>← vorig project</small><b>'+PROJ[prev].t+'</b></a><a class="btn" href="Olivia - Strik Projecten.html">Alle projecten</a><a class="n r" href="'+L(next)+'"><small>volgend project →</small><b>'+PROJ[next].t+'</b></a></nav>'}
+if(id==='moodboards'){document.getElementById('pj').innerHTML='<section class="pj-hero"><div class="crumbs"><a href="/projecten">Projecten</a><span>/</span><span>Grafisch</span><span>/</span><span class="jr">Leerjaar 1 &amp; 2</span></div><span class="scr">beeld, schets &amp; vormgeving</span><h1><span class="disp">Moodboards &amp; Grafisch</span></h1><p class="small pj-desc">Moodboards, schetsen en grafische opdrachten uit al mijn vakken.</p><nav class="g-nav">'+GS.map(function(g){return '<a href="#g-'+g[0]+'">'+g[2]+'</a>'}).join('')+'</nav></section>'+GS.map(GSEC).join('')+'<nav class="wrap pj-next"><a class="n" href="'+L(prev)+'"><small>← vorig project</small><b>'+PROJ[prev].t+'</b></a><a class="btn" href="/projecten">Alle projecten</a><a class="n r" href="'+L(next)+'"><small>volgend project →</small><b>'+PROJ[next].t+'</b></a></nav>'}
 else document.getElementById('pj').innerHTML=
-'<section class="pj-hero"><div class="crumbs"><a href="Olivia - Strik Projecten.html">Projecten</a><span>/</span><span>'+p.cat+'</span><span>/</span><span class="jr">'+(p.jaar||'Leerjaar 1')+'</span></div><span class="scr">'+p.sub+'</span><h1><span class="disp">'+p.t+'</span></h1></section>'+
+'<section class="pj-hero"><div class="crumbs"><a href="/projecten">Projecten</a><span>/</span><span>'+p.cat+'</span><span>/</span><span class="jr">'+(p.jaar||'Leerjaar 1')+'</span></div><span class="scr">'+p.sub+'</span><h1><span class="disp">'+p.t+'</span></h1></section>'+
 '<div class="pj-cover">'+S('cover','hoofdfoto van het project')+'</div>'+
 '<dl class="facts"><div><dt>Opdrachtgever</dt><dd>'+p.klant+'</dd></div><div><dt>Locatie</dt><dd>'+p.loc+'</dd></div><div><dt>Duur</dt><dd>'+p.dur+'</dd></div><div><dt>Mijn rol</dt><dd>'+p.rol+'</dd></div><div><dt>Leerjaar</dt><dd>'+(p.jaar||'Leerjaar 1')+'</dd></div></dl>'+
 '<section class="step intro-s"><div class="wrap step-g"><div><span class="num">intro</span><h2><span class="disp">Introductie</span></h2></div><div><p class="lead ed" data-ed="title" contenteditable="true" data-ph="Schrijf hier een korte, pakkende openingszin…"></p><div class="small ed" data-ed="body" contenteditable="true" data-ph="Vertel hier over het project: waar het om ging, wat je wilde bereiken en wat het bijzonder maakte."></div><span class="ed-hint">klik om te schrijven · wordt automatisch bewaard</span></div></div></section>'+
@@ -353,11 +353,11 @@ else document.getElementById('pj').innerHTML=
 '<section class="step mood scal-t scal-b" style="--sc:var(--blue)"><div class="wrap"><div class="step-g"><div><span class="num">04</span><h2><span class="disp">Sfeerbeelden</span></h2></div><div><p class="lead">'+p.sfeer+'</p><div class="palette">'+p.pal.map(function(c){return '<span style="background:'+c+'"></span>'}).join('')+'</div></div></div><div class="mood-g">'+S('m1','moodboard')+S('m2','sfeer')+S('m3','materiaal')+S('m4','sfeer')+S('m5','detail')+S('m6','kleur')+'</div></div></section>'+
 '<section class="step"><div class="wrap"><div class="step-g"><div><span class="num">05</span><h2><span class="disp">Eindresultaat</span></h2></div><div><p class="lead">'+p.eind+'</p></div></div><div class="final"><div class="ph big"><image-slot id="st-pj-'+id+'-e1" placeholder="eindresultaat" fit="cover"></image-slot></div><div class="ph sm"><image-slot id="st-pj-'+id+'-e2" placeholder="detail" fit="cover"></image-slot></div><div class="ph sm"><image-slot id="st-pj-'+id+'-e3" placeholder="detail" fit="cover"></image-slot></div></div></div></section>'+
 '<section class="client"><div class="quote"><span class="num" style="font-size:34px">06 · wat de klant vond</span><span class="disp">\u201C'+p.quote+'\u201D</span><p class="small">'+p.quoteTxt+'</p><div class="scr">'+p.wie+'</div></div></section>'+
-'<nav class="wrap pj-next"><a class="n" href="'+L(prev)+'"><small>← vorig project</small><b>'+PROJ[prev].t+'</b></a><a class="btn" href="Olivia - Strik Projecten.html">Alle projecten</a><a class="n r" href="'+L(next)+'"><small>volgend project →</small><b>'+PROJ[next].t+'</b></a></nav>';
+'<nav class="wrap pj-next"><a class="n" href="'+L(prev)+'"><small>← vorig project</small><b>'+PROJ[prev].t+'</b></a><a class="btn" href="/projecten">Alle projecten</a><a class="n r" href="'+L(next)+'"><small>volgend project →</small><b>'+PROJ[next].t+'</b></a></nav>';
 </script>
 <footer class="footer scal-t">
 <div class="wrap foot-g">
-<div class="foot-nav"><h3><span class="disp">Navigeer</span></h3><ul><li><a href="Olivia - Strik.html#hero">Home</a></li><li><a href="Olivia - Strik Projecten.html">Werk</a></li><li><a href="Olivia - Strik.html#about">Over mij</a></li><li><a href="Olivia - Strik.html#contact">Contact</a></li><li><a href="Olivia - Strik.html#skills">Skills</a></li></ul></div>
+<div class="foot-nav"><h3><span class="disp">Navigeer</span></h3><ul><li><a href="/#hero">Home</a></li><li><a href="/projecten">Werk</a></li><li><a href="/#about">Over mij</a></li><li><a href="/#contact">Contact</a></li><li><a href="/#skills">Skills</a></li></ul></div>
 <div class="foot-logo"><div class="mono"><span class="bw"></span><span class="ov">os</span></div><span class="disp">Olivia Sophia</span><small>Interieur styling</small><span class="scr">Styling, Sfeer &amp; Vormgeving</span></div>
 <div class="foot-r"><div class="grid"><div class="ph"><image-slot id="st-f1" placeholder="foto" fit="cover"></image-slot></div><div class="ph"><image-slot id="st-f2" placeholder="foto" fit="cover"></image-slot></div><div class="ph"><image-slot id="st-f3" placeholder="foto" fit="cover"></image-slot></div><div class="ph"><image-slot id="st-f4" placeholder="foto" fit="cover"></image-slot></div></div><span class="vt sc">tot snel!</span></div>
 </div>
@@ -436,7 +436,7 @@ bar.firstChild.addEventListener('click',function(){if(!confirm('Alle foto\'s ter
 })();
 </script>
 <script>
-(function(){try{if(localStorage.getItem('st-mig-grafisch'))return;var K='st-frames-'+location.pathname.split('/').pop(),a=JSON.parse(localStorage.getItem(K)||'[]'),s=document.querySelector('#g-kleurstudie .mb-list');if(!s)return;var d=s.getBoundingClientRect().top+scrollY-560;a.forEach(function(f){if(f.fromOverig){f.y+=d;delete f.fromOverig}});localStorage.setItem(K,JSON.stringify(a));localStorage.setItem('st-mig-grafisch','1')}catch(e){}})();
+(function(){try{if(localStorage.getItem('st-mig-grafisch'))return;var K='st-frames-'+window.PAGE_ID,a=JSON.parse(localStorage.getItem(K)||'[]'),s=document.querySelector('#g-kleurstudie .mb-list');if(!s)return;var d=s.getBoundingClientRect().top+scrollY-560;a.forEach(function(f){if(f.fromOverig){f.y+=d;delete f.fromOverig}});localStorage.setItem(K,JSON.stringify(a));localStorage.setItem('st-mig-grafisch','1')}catch(e){}})();
 </script>
 <script src="frames.js?v=8"></script>
 <script src="cursor.js?v=3"></script>

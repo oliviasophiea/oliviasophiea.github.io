@@ -1,6 +1,6 @@
 /* Tekst bewerken: zet alle tekst op de pagina bewerkbaar, bewaart per pagina in localStorage. */
 (function(){
-var KEY='st-text-'+location.pathname.split('/').pop();
+var KEY='st-text-'+window.PAGE_ID;
 var saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 var SKIP='script,style,image-slot,.slot-ctl,.mv-h,.mv-bar,.tx-bar,.ff,.ff-bar,.ed,.marq-tr span+span';
 function hasText(el){for(var n=el.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.nodeValue.trim())return true;return false}
