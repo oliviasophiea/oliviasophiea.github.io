@@ -2,8 +2,9 @@
 (function(){
 try{sessionStorage.setItem('tx-hint','1')}catch(e){}
 var css=document.createElement('style');
-css.textContent='.tx-bar,.tx-hint,.ff-bar,.ff-h,.mv-h,.mv-bar,.dg-h,.vk-btn,.slot-ctl,.deco-bar,.ff-toast{display:none!important}.ff.sel,.mv.sel{outline:none!important}.mv,[data-drag]{cursor:auto}';
+css.textContent='.tx-bar,.tx-hint,.ff-bar,.ff-h,.mv-h,.mv-bar,.dg-h,.vk-btn,.slot-ctl,.deco-bar,.ff-toast{display:none!important}.ff.sel,.mv.sel{outline:none!important}.mv,.mv:hover,[data-drag],[data-drag]:hover,.kaft [data-drag]:hover{outline:none!important;cursor:auto!important}';
 document.head.appendChild(css);
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[data-drag],[title="sleep om te verplaatsen"]').forEach(function(el){el.removeAttribute('title')})});
 function editable(t){return t&&t.closest&&t.closest('.mv,.ff,[data-drag]')}
 addEventListener('pointerdown',function(e){if(editable(e.target))e.stopPropagation()},true);
 addEventListener('dblclick',function(e){e.stopPropagation()},true);
