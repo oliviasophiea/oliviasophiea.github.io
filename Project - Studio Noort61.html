@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<script src="store-v2.js?v=1"></script>
+<script src="public.js"></script>
+<script>window.PROJ_ID="noort61"</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Noort61 — Olivia Sophia</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&family=Jost:wght@300;400;500&display=swap');
+:root{--pink:#f9e3e3;--pink-d:#e7b9bb;--sage:#9eaa84;--sage-l:#dcdfcf;--blue:#c3d1e0;--blue-d:#a9bccf;--cream:#f9f6ef;--ink:#2b2522;--soft:#5b524c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Jost",sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}a:hover{color:var(--sage)}
+h1,h2,h3,p{margin:0;font-weight:400}
+.disp{font-family:"Instrument Serif",serif;text-transform:uppercase;letter-spacing:-.01em;line-height:.95;transform:scaleY(1.18);transform-origin:50% 100%;display:inline-block}
+.disp em,.it{font-family:"Instrument Serif",serif;font-style:italic;text-transform:none}
+.scr{font-family:"Mrs Saint Delafield",cursive;font-weight:400;line-height:1}
+.small{font-size:13px;line-height:1.75;color:var(--soft);text-wrap:pretty}
+.btn{display:inline-flex;padding:10px 22px;border:1px solid var(--ink);background:var(--pink);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:400;transition:background .2s,transform .2s}
+.btn:hover{background:#fff;color:var(--ink);transform:translateY(-2px)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 40px}
+/* scallops */
+.scal-b,.scal-t{position:relative}
+.scal-b::after,.scal-t::before{content:"";position:absolute;left:0;right:0;height:22px;z-index:3;pointer-events:none;background:radial-gradient(35px 22px at 35px 0,var(--sc) calc(100% - 1.5px),rgba(43,37,34,.55) calc(100% - 1px),rgba(43,37,34,.55) 100%,transparent calc(100% + .5px)) 0 0/70px 22px repeat-x}
+.scal-b::after{top:calc(100% - 1px)}
+.scal-t::before{bottom:calc(100% - 1px);transform:scaleY(-1)}
+.nav{--sc:var(--pink)}.skills{--sc:var(--blue)}.footer{--sc:var(--pink)}
+/* bow (css) */
+.bow{position:absolute;left:50%;width:170px;height:110px;margin-left:-85px;z-index:4;pointer-events:none;--c:var(--sage)}
+.bow .lp{position:absolute;top:8px;width:74px;height:52px;border:9px solid var(--c);border-radius:50% 45% 45% 50%/60% 50% 50% 60%}
+.bow .lp.l{left:6px;transform:rotate(-14deg)}.bow .lp.r{right:6px;transform:scaleX(-1) rotate(-14deg)}
+.bow .kn{position:absolute;left:50%;top:26px;width:24px;height:24px;margin-left:-12px;border-radius:7px;background:var(--c)}
+.bow .tl{position:absolute;top:44px;width:9px;height:90px;background:var(--c);border-radius:5px}
+.bow .tl.l{left:58px;transform:rotate(30deg);transform-origin:50% 0}.bow .tl.r{right:58px;transform:rotate(-30deg);transform-origin:50% 0}
+.mono{display:none}/* os-logo verborgen; om terug te zetten: display:flex;flex-direction:column;align-items:center */
+.mono .bw{position:relative;width:60px;height:26px;margin-bottom:-6px;z-index:2}
+.mono .bw::before,.mono .bw::after{content:"";position:absolute;top:2px;width:22px;height:16px;border:2px solid var(--ink);border-radius:50% 40% 40% 50%/60% 50% 50% 60%}
+.mono .bw::before{left:6px;transform:rotate(-14deg)}.mono .bw::after{right:6px;transform:scaleX(-1) rotate(-14deg)}
+.mono .ov{width:46px;height:58px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-family:"Mrs Saint Delafield",cursive;font-size:34px;padding-top:6px}
+/* slots */
+image-slot{display:block;width:100%;height:100%}
+.ph{position:relative;background:#e9e4dc;overflow:hidden}
+.frame{border:3px solid #fff;box-shadow:0 2px 10px rgba(43,37,34,.12)}
+.slot-ctl{position:absolute;top:6px;right:6px;z-index:20;display:none;gap:5px;opacity:0;transition:opacity .2s}
+.ph:hover .slot-ctl{opacity:1}
+.slot-ctl button{appearance:none;border:1px solid var(--ink);cursor:pointer;font:400 10px/1 "Jost",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:#fff;padding:6px 9px}
+.slot-ctl button.rem{background:var(--pink)}
+/* losse png */
+.ph.cut,.ribbon.cut{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.ph.cut image-slot::part(frame){background:transparent}
+.ph.cut image-slot::part(image){filter:drop-shadow(0 10px 12px rgba(43,37,34,.25))}
+.ribbon.cut .bow{display:none}
+/* verplaatsbaar */
+.mv{touch-action:none}
+.mv.dragging{z-index:60!important;cursor:grabbing}
+.mv-h{position:absolute;z-index:25;width:22px;height:22px;border-radius:50%;border:1px solid var(--ink);background:#fff;display:none;padding:0;cursor:pointer;font:400 11px/20px "Jost",sans-serif;color:var(--ink);text-align:center;box-shadow:0 2px 6px rgba(43,37,34,.2)}
+.mv:hover>.mv-h,.mv.dragging>.mv-h{display:block}
+.mv-h{width:30px;height:30px;font-size:15px;line-height:28px}
+.mv-h.rot{left:8px;top:8px;background:var(--sage);cursor:grab}
+.mv-h.scl{right:8px;bottom:8px;background:var(--pink);cursor:nwse-resize}
+.mv-h.rst{left:8px;bottom:8px}
+.mv:hover{outline:1px dashed rgba(43,37,34,.5);outline-offset:3px}
+.mv-bar{position:fixed;left:18px;bottom:18px;z-index:200;display:flex;gap:8px}
+.mv-bar button{appearance:none;border:1px solid var(--ink);background:var(--pink);font:400 10px/1 "Jost",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;cursor:pointer}
+.mv-bar button:hover{background:#fff}
+/* nav */
+.nav{background:var(--pink);z-index:50}
+.nav-in{max-width:1100px;margin:0 auto;padding:20px 40px 10px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:30px}
+.nav-l,.nav-r{display:flex;gap:28px;align-items:center}
+.nav-r{justify-content:flex-end}
+.nav a.lk{font-family:"Instrument Serif",serif;text-transform:uppercase;font-size:17px;letter-spacing:.02em}
+.nav-l::after,.nav-r::before{content:"";width:46px;height:1px;background:var(--ink);opacity:.6}
+.nav-r::before{order:-1}
+.logo{text-align:center;line-height:1}
+.logo .disp{font-size:34px}
+.logo .scr{display:block;font-size:30px;margin-top:-10px}
+/* hero */
+.hero{position:relative;min-height:640px;display:grid;place-items:center;overflow:hidden;padding:90px 40px 60px}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg::after{content:"";position:absolute;inset:0;background:rgba(249,246,239,.55);pointer-events:none;z-index:2}
+.hero-ph{position:absolute;z-index:3;width:200px;height:280px}
+.hero-ph.l{left:max(40px,calc(50% - 470px));top:120px}.hero-ph.r{right:max(40px,calc(50% - 470px));top:120px}
+.hero-txt{position:relative;z-index:4;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero-txt .scr.top{font-size:30px;margin:10px 0 6px}
+.hero-txt h1{display:flex;align-items:center;gap:20px}
+.hero-txt h1 small{font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.hero-txt h1 .stack{display:flex;flex-direction:column;align-items:center;gap:10px}
+.hero-txt h1 .disp{font-size:clamp(54px,7vw,88px)}
+.rule{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:400}
+.rule::before,.rule::after{content:"";width:40px;height:1px;background:var(--ink);opacity:.5}
+.hero-txt .scr.bot{font-size:32px;margin-top:12px;line-height:1.05}
+/* marquee */
+.marq{background:var(--sage);border-block:1px solid rgba(43,37,34,.5);overflow:hidden;padding:10px 0;position:relative;z-index:5}
+.marq-tr{display:flex;width:max-content;animation:mq 34s linear infinite}
+.marq span{font-family:"Instrument Serif",serif;font-style:italic;text-transform:uppercase;font-size:15px;color:var(--ink);padding:0 60px;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* intro */
+.intro{padding:110px 0 90px}
+.intro-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,.8fr);gap:34px;align-items:start}
+.intro h2{font-size:clamp(34px,3.6vw,46px);line-height:1}
+.intro h2 .disp{transform-origin:0 100%;margin-bottom:6px}
+.intro h2 .it{display:block;line-height:1.08}
+.intro .ph.a{width:62%;height:150px;margin-top:26px;margin-left:16%}
+.intro .ph.b{height:360px;border:1px solid var(--ink)}
+.intro .ph.c{width:76%;height:200px;margin-top:-30px}
+.intro .col3 p{margin:18px 0 22px;width:90%}
+/* about */
+.about{padding:60px 0 130px}
+.about-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
+.about-pics{position:relative;height:430px}
+.ribbon{position:absolute;left:24%;top:40px;width:260px;height:340px;border:8px solid var(--sage);background:#222}
+.ribbon .bow{top:-74px}
+.about .ph.sm{position:absolute;left:0;top:190px;width:150px;height:190px}
+.about-copy{text-align:right}
+.about-copy h2{font-size:clamp(38px,4vw,52px)}
+.about-copy h2 .disp{transform-origin:100% 100%}
+.about-copy .it.sub{display:block;font-size:22px;margin-top:10px}
+.about-copy p{margin:18px 0 26px auto;max-width:44ch}
+/* skills */
+.skills{background:var(--blue);padding:110px 0 120px;margin-top:40px}
+.skills-in{position:relative;max-width:1180px;margin:0 auto;min-height:560px;display:grid;place-items:center}
+.skills .ph{position:absolute}
+.s1{left:3%;top:0;width:200px;height:140px}.s2{left:0;top:200px;width:120px;height:150px}.s3{left:13%;top:380px;width:120px;height:150px}
+.s4{right:12%;top:0;width:140px;height:190px}.s5{right:0;top:30px;width:120px;height:110px}.s6{right:3%;top:260px;width:150px;height:200px}
+.skills-c{text-align:center;display:flex;flex-direction:column;align-items:center;max-width:360px;position:relative;z-index:2}
+.skills-c .scr{font-size:34px;transform:rotate(-8deg);margin:0 0 4px -60px}
+.skills-c ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:14px}
+.skills-c li .disp{font-size:clamp(30px,3.4vw,42px)}
+.skills-c .tools{margin:26px 0 24px}
+.stripes{background:repeating-linear-gradient(90deg,var(--sage-l) 0 16px,var(--cream) 16px 34px);padding:70px 40px;position:relative}
+.quote{max-width:620px;margin:0 auto;background:#ebe5dd;border:1px solid var(--ink);padding:30px 40px;text-align:center}
+.quote .disp{font-size:24px}
+.quote p.small{margin-top:16px}
+.quote .scr{font-size:28px;margin-top:10px}
+/* work */
+.work{padding:110px 0 70px}
+.work-g{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr)) auto;gap:30px;align-items:center}
+.vt{writing-mode:vertical-rl;transform:rotate(180deg);font-family:"Instrument Serif",serif;text-transform:uppercase;font-size:42px;line-height:.9;text-align:center}
+.wcard{display:flex;flex-direction:column;gap:12px}
+.wcard .ph{aspect-ratio:1/1;border:8px solid var(--blue)}
+.wcard b{font-family:"Instrument Serif",serif;font-weight:400;text-transform:uppercase;font-size:19px}
+.wcard span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:-8px;color:var(--soft)}
+/* contact */
+.contact{padding:110px 0 130px}
+.contact-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
+.contact-c{display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
+.contact-c h2{font-size:clamp(40px,4.4vw,58px)}
+.contact-c p{max-width:36ch}
+.contact-c .mail{font-family:"Instrument Serif",serif;font-style:italic;font-size:26px;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.ribbon.b{position:relative;left:auto;top:auto;margin:80px auto 0;border-color:var(--blue);width:240px;height:310px}
+.ribbon.b .bow{--c:var(--blue)}
+/* footer */
+.footer{background:var(--pink);padding:70px 0 0;margin-top:30px}
+.foot-g{display:grid;grid-template-columns:1fr auto 1fr;gap:40px;align-items:center}
+.foot-nav h3{display:flex;align-items:center;gap:14px}
+.foot-nav h3 .disp{font-size:24px}
+.foot-nav h3::after{content:"";width:46px;height:1px;background:var(--ink);opacity:.5}
+.foot-nav ul{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(2,max-content);gap:8px 40px}
+.foot-nav a{font-family:"Instrument Serif",serif;font-style:italic;font-size:20px}
+.foot-logo{text-align:center;display:flex;flex-direction:column;align-items:center}
+.foot-logo .disp{font-size:56px;margin-top:8px}
+.foot-logo small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-top:6px}
+.foot-logo .scr{font-size:26px}
+.foot-r{display:flex;justify-content:flex-end;gap:14px;align-items:center}
+.foot-r .grid{display:grid;grid-template-columns:repeat(2,96px);grid-auto-rows:96px;gap:6px;padding:6px;border:1px solid var(--ink);background:#fff}
+.foot-r .vt.sc{font-family:"Mrs Saint Delafield",cursive;text-transform:none;font-size:24px}
+.foot-line{margin-top:40px;border-top:1px solid rgba(43,37,34,.25);display:flex;justify-content:space-between;gap:20px;padding:12px 20px;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+@media (max-width:900px){
+.nav-in{grid-template-columns:1fr;justify-items:center;gap:12px}.nav-l::after,.nav-r::before{display:none}.logo{order:-1}
+.hero-ph{display:none}
+.intro-g,.about-g,.contact-g,.foot-g{grid-template-columns:1fr}
+.about-copy{text-align:left}.about-copy p{margin-left:0}
+.skills .ph{display:none}
+.work-g{grid-template-columns:repeat(2,minmax(0,1fr))}.work-g .vt{grid-column:1/-1;writing-mode:horizontal-tb;transform:none}
+.foot-r{justify-content:center}
+}
+@media (max-width:560px){.wrap{padding:0 20px}.nav-l,.nav-r{gap:16px}.hero-txt h1 small{display:none}.work-g{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.marq-tr{animation:none}}
+
+.nav{position:sticky;top:0;z-index:100;transition:transform .35s ease}
+.nav.nav-hide{transform:translateY(calc(-100% - 30px))}
+.nav a.lk[aria-current]{border-bottom:1px solid var(--ink)}
+.p-head{padding:110px 40px 50px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.p-head .scr{font-size:36px;transform:rotate(-5deg)}
+.p-head h1 .disp{font-size:clamp(54px,7vw,92px)}
+.p-head p{max-width:46ch}
+.back{font-family:"Instrument Serif",serif;font-style:italic;font-size:19px;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
+.filters button{appearance:none;border:1px solid var(--ink);background:transparent;padding:9px 18px;font:400 11px/1 "Jost",sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--pink)}
+.filters button:hover{background:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:56px 34px;padding-bottom:130px}
+.pcard{display:flex;flex-direction:column;gap:12px}
+.pcard[hidden]{display:none}
+.pcard .ph{aspect-ratio:4/5;border:8px solid var(--blue)}
+.pcard:nth-child(3n+2) .ph{border-color:var(--sage-l)}
+.pcard:nth-child(3n) .ph{border-color:var(--pink)}
+.pc-t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pc-t b{font-family:"Instrument Serif",serif;font-weight:400;text-transform:uppercase;font-size:22px}
+.pc-t span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.pcard p{margin-top:-4px}
+.pcard:hover b{color:var(--sage)}
+
+.pj-hero{padding:100px 40px 70px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.crumbs{display:flex;gap:10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.crumbs a{border-bottom:1px solid currentColor}.crumbs .jr{background:var(--pink);color:var(--ink);padding:3px 8px;margin-top:-3px}
+.pj-hero .scr{font-size:34px;transform:rotate(-5deg)}
+.pj-hero h1 .disp{font-size:clamp(52px,7vw,96px)}
+/* label voor een project dat nog loopt */
+.wip{display:inline-flex;align-items:center;gap:8px;font:400 10px/1 "Jost",sans-serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;background:var(--cream);border:1px solid var(--ink);color:var(--ink)}
+.wip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sage);animation:wip 2.4s ease-out infinite}
+.pj-hero .wip{margin-top:10px}
+@keyframes wip{0%{box-shadow:0 0 0 0 rgba(158,170,132,.75)}70%,100%{box-shadow:0 0 0 7px rgba(158,170,132,0)}}
+@media (prefers-reduced-motion:reduce){.wip::before{animation:none}}
+.pj-cover{max-width:1100px;margin:0 auto;padding:0 40px}
+.pj-cover .ph{height:min(62vw,560px);border:10px solid var(--blue)}
+.facts{max-width:1100px;margin:0 auto;padding:40px 40px 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;border-bottom:1px solid rgba(43,37,34,.2);padding-bottom:30px}
+.facts div{display:flex;flex-direction:column;gap:6px}
+.facts dt{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.facts dd{margin:0;font-family:"Instrument Serif",serif;font-size:21px}
+.step{padding:100px 0}
+.step-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px;align-items:start}
+.num{font-family:"Mrs Saint Delafield",cursive;font-size:40px;display:block;margin-bottom:4px}
+.step h2 .disp{font-size:clamp(36px,4vw,52px);transform-origin:0 100%}
+.step .lead{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(22px,2.3vw,28px);line-height:1.3;text-wrap:pretty}
+.step .small{margin-top:16px;max-width:60ch}
+.brief{background:var(--pink);margin:60px 0}
+.intro-s{padding-bottom:20px}
+.mb-list{display:flex;flex-direction:column;gap:90px;padding-top:20px;padding-bottom:40px}
+.mb-item{display:flex;flex-direction:column;gap:18px}
+.mb-t{font-family:"Instrument Serif",serif;text-transform:uppercase;font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1}
+.mb-h{aspect-ratio:16/10;border:10px solid var(--blue)}
+.mb-item:nth-child(3n+2) .mb-h{border-color:var(--sage-l)}.mb-item:nth-child(3n) .mb-h{border-color:var(--pink)}
+.mb-d.small.ed{margin-top:0;max-width:70ch;min-height:3em}
+.mb-vert{display:flex;flex-direction:column;gap:22px;margin-top:20px}
+.mb-vg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.mb-vi{display:flex;flex-direction:column;gap:12px}
+.mb-v{aspect-ratio:3/4;border:6px solid #fff;box-shadow:0 2px 10px rgba(43,37,34,.12)}
+@media (max-width:800px){.mb-vg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ed{outline:none;border-bottom:1px dashed transparent;transition:border-color .2s;min-height:1.4em;cursor:text}
+.ed:hover,.ed:focus{border-bottom-color:rgba(43,37,34,.35)}
+.ed:empty::before{content:attr(data-ph);color:#a39a92}
+.small.ed{font-size:15px;margin-top:16px;min-height:4.5em;white-space:pre-wrap}
+.ed-hint{display:block;margin-top:12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#a39a92}
+.brief ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:12px}
+.brief li{display:grid;grid-template-columns:28px 1fr;font-size:14px;line-height:1.6}
+.brief li::before{content:"✓";font-family:"Instrument Serif",serif;font-size:18px}
+.res-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.res-pics .ph{aspect-ratio:3/4;border:6px solid #fff;box-shadow:0 2px 10px rgba(43,37,34,.12)}
+.res-pics.rp-w{grid-template-columns:1.7fr 1fr 1fr;align-items:center}
+.res-pics .ph.wide{aspect-ratio:3/2}
+@media (max-width:900px){.res-pics.rp-w{grid-template-columns:1fr 1fr}.res-pics .ph.wide{grid-column:span 2}}
+.mood{background:var(--blue);margin:60px 0}
+.mood-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:170px;gap:16px;margin-top:40px}
+.mood-g .ph{border:4px solid #fff}
+.mood-g .ph:nth-child(1){grid-row:span 2;grid-column:span 2}
+.mood-g .ph:nth-child(4){grid-row:span 2}
+.palette{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.palette span{width:52px;height:52px;border-radius:50%;border:1px solid rgba(43,37,34,.3)}
+.final{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:40px}
+.final .ph{border:1px solid var(--ink)}
+.final .big{grid-row:span 2;min-height:560px}
+.final .sm{min-height:268px}
+.client{background:repeating-linear-gradient(90deg,var(--sage-l) 0 16px,var(--cream) 16px 34px);padding:90px 40px}
+.client .quote{max-width:680px}
+.client .quote .disp{font-size:26px}
+.pj-next{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:70px;padding-bottom:100px}
+.pj-next a.n{display:flex;flex-direction:column;gap:4px}
+.pj-next a.n small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.pj-next a.n b{font-family:"Instrument Serif",serif;font-weight:400;text-transform:uppercase;font-size:28px}
+.pj-next a.n.r{text-align:right}
+@media (max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.step-g,.final{grid-template-columns:1fr}.res-pics{grid-template-columns:1fr 1fr}.mood-g{grid-template-columns:repeat(2,minmax(0,1fr))}.final .big{min-height:380px}}
+image-slot::part(frame),image-slot::part(ring){border-radius:0!important}
+.pcard .ph,.wcard .ph,.pj-cover .ph,.mb-h,.mb-item .mb-h{border:0!important}
+</style>
+</head>
+<body>
+<header class="nav scal-b">
+<div class="nav-in">
+<nav class="nav-l"><a class="lk" href="Olivia - Strik.html#hero">Home</a><a class="lk" href="Olivia - Strik.html#about">Over mij</a><a class="lk" href="Olivia - Strik.html#skills">Skills</a></nav>
+<a href="Olivia - Strik.html#hero" class="logo"><span class="disp">Olivia Sophia</span><span class="scr">Interieur styling</span></a>
+<nav class="nav-r"><a class="lk" href="Olivia - Strik Projecten.html">Werk</a><a class="lk" href="Olivia - Strik.html#contact">Contact</a></nav>
+</div>
+</header>
+<main id="pj"></main>
+<script>
+var PROJ={
+buitenkamer:{t:'De Buitenkamer',cat:'Styling',y:'2026',sub:'uit je hoofd, in je hart, met je handen',klant:'Annette van Herk',loc:'Utrecht',dur:'7 weken',rol:'Concept & styling',
+vraag:'Hoe maak je van een overdekte buitenruimte een plek die net zo warm en uitnodigend voelt als een woonkamer?',
+vraagTxt:'De klant wilde een showplek waar bezoekers zich thuis voelen en zien hoe buitenmeubels binnen-sfeer kunnen krijgen.',
+brief:['Sfeervolle presentatie voor het voorjaarsseizoen','Alleen producten uit het eigen assortiment','Weerbestendige materialen','Uitnodigend voor jong en oud'],
+onderzoek:'Ik heb gekeken naar hoe mensen hun woonkamer gebruiken en welke elementen een ruimte "thuis" laten voelen: zacht licht, textiel en persoonlijke spullen. Daarnaast heb ik trends in buitenwonen en weerbestendige stoffen onderzocht.',
+sfeer:'Zachte linnen tinten, gevlochten materialen en veel groen. Het gevoel van een lange zomeravond.',pal:['#efe6d6','#c9b79c','#9eaa84','#f2d6d0','#5b524c'],
+eind:'Een buitenkamer met een loungebank, gelaagde kleden, lampjes en hangende planten. Elk hoekje nodigt uit om te gaan zitten.',
+quote:'Olivia begreep meteen het gevoel dat we zochten.',quoteTxt:'Bezoekers bleven echt hangen in de buitenkamer en we kregen veel vragen over de producten.',wie:'Marieke, De Hof'},
+mout:{t:'Mout Hilversum',cat:'Interieur',y:'2025',sub:'warm hout en de geur van mout',klant:'Brouwerij Mout',loc:'Hilversum',dur:'10 weken',rol:'Interieurontwerp',
+vraag:'Hoe vertaal je het ambacht van bierbrouwen naar een warm en herkenbaar proeflokaal?',
+vraagTxt:'De brouwerij wilde een proeflokaal dat het verhaal van het brouwen vertelt, zonder dat het een museum wordt.',
+brief:['Ruimte voor 40 gasten','Brouwketels zichtbaar houden','Duurzame en lokale materialen','Gezellig, niet industrieel kil'],
+onderzoek:'Ik ben bij het brouwproces gaan kijken en heb kleuren en materialen verzameld: graan, koper, eikenhout. Ook heb ik andere proeflokalen bezocht en vergeleken.',
+sfeer:'Amber en koper, eikenhout en zachte verlichting.',pal:['#d8b47a','#b06a3b','#6e4a32','#efe3cf','#2b2522'],
+eind:'Een proeflokaal met lange houten tafels, koperen lampen en een bar die uitkijkt op de ketels.',
+quote:'Het voelt nu echt als óns lokaal.',quoteTxt:'Gasten vragen regelmatig wie het interieur heeft ontworpen.',wie:'Tom, Brouwerij Mout'},
+fortwachter:{t:'De Fortwachter',cat:'Interieur',y:'2026',sub:'rust binnen dikke muren',klant:'Stichting Fort bij Vechten',loc:'Bunnik',dur:'12 weken',rol:'Ruimtelijk ontwerp',
+vraag:'Hoe maak je een historische fortruimte geschikt voor overnachting, met respect voor het verleden?',
+vraagTxt:'De stichting zocht een verblijfsconcept dat comfortabel is maar het karakter van het fort behoudt.',
+brief:['Monumentale muren blijven zichtbaar','Comfortabel voor 2 gasten','Weinig ingrepen in het gebouw','Verhaal van het fort vertellen'],
+onderzoek:'Ik heb de geschiedenis van het fort onderzocht en gekeken naar andere monumenten die zijn omgebouwd tot verblijf.',
+sfeer:'Baksteen, wol, gedempt groen en kaarslicht.',pal:['#a5634b','#7d8a6a','#e8dcc8','#3e3a36','#c9a87a'],
+eind:'Een slaapkamer met een losstaand bedmeubel, wollen plaids en verlichting die de bogen benadrukt.',
+quote:'Respectvol én knus.',quoteTxt:'Precies de balans die we zochten tussen oud en nieuw.',wie:'Stichting Fort bij Vechten'},
+moodboards:{t:'Moodboards',cat:'Grafisch',y:'2026',sub:'gevoel vangen in beeld',klant:'Nimeto (schoolopdracht)',loc:'Utrecht',dur:'4 weken',rol:'Grafisch ontwerp',
+vraag:'Hoe breng je een sfeer over zonder één woord te gebruiken?',vraagTxt:'Een serie moodboards voor verschillende woonstijlen.',
+brief:['Vijf woonstijlen','Analoog én digitaal','Eigen beeldtaal'],onderzoek:'Ik heb woonstijlen geanalyseerd en voor elke stijl kleuren, materialen en vormen verzameld.',
+sfeer:'Per stijl een eigen palet en compositie.',pal:['#f9e3e3','#c3d1e0','#dcdfcf','#9eaa84','#2b2522'],eind:'Vijf moodboards, gepresenteerd als losse platen en als digitaal boekje.',
+quote:'Sterk gevoel voor compositie.',quoteTxt:'Feedback van de docent bij de beoordeling.',wie:'Docent Nimeto'},
+etalage:{t:'Schetsmatig werk',cat:'Grafisch',y:'2025',sub:'van eerste lijn tot idee',klant:'Nimeto (schoolopdracht)',loc:'Utrecht',dur:'doorlopend',rol:'Schetsen & tekenen',vraag:'Hoe maak je een idee zichtbaar voordat het af is?',vraagTxt:'Een verzameling schetsen, tekeningen en eerste ideeën op papier.',brief:['Snel ideeën vastleggen','Ruimte en sfeer in een paar lijnen','Hand en digitaal combineren'],onderzoek:'Ik heb verschillende schetstechnieken uitgeprobeerd, van potlood en fineliner tot aquarel en digitaal.',sfeer:'Losse lijnen, zachte arceringen en aantekeningen in de kantlijn.',pal:['#f9f6ef','#2b2522','#c3d1e0','#e7b9bb','#9eaa84'],eind:'Een schetsboek met plattegronden, perspectieftekeningen en detailstudies.',quote:'Je schetsen laten meteen zien wat je bedoelt.',quoteTxt:'Feedback van de docent.',wie:'Docent Nimeto'},
+kleurstudie:{t:'Overig grafisch werk',cat:'Grafisch',y:'2025–2026',sub:'voor al mijn vakken',desc:'Grafische opdrachten uit al mijn vakken, van Nederlands tot projectwerk.',klant:'Nimeto (schoolopdracht)',loc:'Utrecht',dur:'5 weken',rol:'Onderzoek',
+vraag:'Welk effect hebben pastelkleuren op hoe een ruimte voelt?',vraagTxt:'Een onderzoek naar kleur en beleving in kleine ruimtes.',
+brief:['Theorie en praktijk combineren','Eigen proefopstelling','Conclusies in beeld'],onderzoek:'Ik heb kleurtheorie bestudeerd en een maquette in verschillende kleuren geschilderd en gefotografeerd.',
+sfeer:'Zachte pastels naast elkaar, van koel naar warm.',pal:['#f9e3e3','#f6ecd2','#dcdfcf','#c3d1e0','#e3d6ea'],eind:'Een onderzoeksboekje met kleurkaarten en foto\'s van de proefopstelling.',
+quote:'Goed onderbouwd en mooi verbeeld.',quoteTxt:'Feedback van de docent.',wie:'Docent Nimeto'}};
+delete PROJ.etalage;delete PROJ.kleurstudie;PROJ.moodboards.t='Moodboards & Grafisch';
+PROJ.noort61={t:'Studio Noort61',cat:'Interieur',y:'2026',jaar:'Leerjaar 2',sub:'ondertitel van het project',klant:'Studio Noort61',loc:'Vul de locatie in',dur:'Vul de duur in',rol:'Vul je rol in',
+vraag:'Vul hier de opdracht in: wat was de vraag?',vraagTxt:'Vul hier een korte toelichting op de opdracht in.',
+brief:['Eerste eis uit de briefing','Tweede eis uit de briefing','Derde eis uit de briefing'],
+onderzoek:'Vul hier in wat je hebt onderzocht en hoe.',
+sfeer:'Vul hier de sfeer, kleuren en materialen in.',pal:['#f9f6ef','#dcdfcf','#9eaa84','#c3d1e0','#2b2522'],
+eind:'Vul hier het eindresultaat in.',
+quote:'Vul hier een reactie in.',quoteTxt:'Vul hier de toelichting bij de reactie in.',wie:'Naam, Studio Noort61'};
+if(window.PROJ_ID!=='buitenkamer')delete PROJ.buitenkamer;/* De Buitenkamer is tijdelijk verborgen: haal deze regel weg om hem terug te zetten */
+(function(){var o={};['noort61','buitenkamer','fortwachter','moodboards','mout'].forEach(function(k){if(PROJ[k])o[k]=PROJ[k]});Object.keys(PROJ).forEach(function(k){if(!o[k])o[k]=PROJ[k]});PROJ=o})();
+var KEYS=Object.keys(PROJ),id=window.PROJ_ID;if(!PROJ[id])id=KEYS[0];
+var p=PROJ[id],k=KEYS.indexOf(id),prev=KEYS[(k-1+KEYS.length)%KEYS.length],next=KEYS[(k+1)%KEYS.length];
+document.title=p.t+' — Olivia Sophia';
+function S(n,ph){return '<div class="ph"><image-slot id="st-pj-'+id+'-'+n+'" placeholder="'+ph+'" fit="cover"></image-slot></div>'}
+var FN={"noort61":"Project - Studio Noort61.html","buitenkamer":"Project - De Buitenkamer.html","mout":"Project - Mout Hilversum.html","fortwachter":"Project - De Fortwachter.html","moodboards":"Project - Moodboards - Grafisch.html","etalage":"Project - Moodboards - Grafisch.html","kleurstudie":"Project - Moodboards - Grafisch.html"};function L(u){return FN[u]}
+function MB(){var o='';for(var i=1;i<=5;i++){o+='<article class="mb-item"><h2 class="mb-t ed" data-ed="t'+i+'" contenteditable="true" data-ph="Titel moodboard '+i+'"></h2><div class="ph mb-h">'+'<image-slot id="st-pj-moodboards-h'+i+'" placeholder="liggende foto '+i+'" fit="cover"></image-slot></div><div class="small ed mb-d" data-ed="d'+i+'" contenteditable="true" data-ph="Vertel hier over dit moodboard: welke sfeer, kleuren en materialen, en waarom."></div></article>'}
+o+='<section class="mb-vert"><h2 class="mb-t ed" data-ed="vt" contenteditable="true" data-ph="Titel voor de staande foto\'s"></h2><div class="mb-vg">';for(var j=1;j<=4;j++)o+='<div class="mb-vi"><div class="ph mb-v"><image-slot id="st-pj-moodboards-v'+j+'" placeholder="staande foto '+j+'" fit="cover"></image-slot></div><div class="small ed mb-d" data-ed="vd'+j+'" contenteditable="true" data-ph="Korte uitleg"></div></div>';
+return o+'</div></section>'}
+if(id==='moodboards'){document.getElementById('pj').innerHTML='<section class="pj-hero"><div class="crumbs"><a href="Olivia - Strik Projecten.html">Projecten</a><span>/</span><span>'+p.cat+'</span><span>/</span><span class="jr">'+(p.jaar||'Leerjaar 1')+'</span></div><span class="scr">'+p.sub+'</span><h1><span class="disp">'+p.t+'</span></h1></section><div class="wrap mb-list">'+MB()+'</div><nav class="wrap pj-next"><a class="n" href="'+L(prev)+'"><small>← vorig project</small><b>'+PROJ[prev].t+'</b></a><a class="btn" href="Olivia - Strik Projecten.html">Alle projecten</a><a class="n r" href="'+L(next)+'"><small>volgend project →</small><b>'+PROJ[next].t+'</b></a></nav>'}
+else document.getElementById('pj').innerHTML=
+'<section class="pj-hero"><div class="crumbs"><a href="Olivia - Strik Projecten.html">Projecten</a><span>/</span><span>'+p.cat+'</span><span>/</span><span class="jr">'+(p.jaar||'Leerjaar 1')+'</span></div><span class="scr">'+p.sub+'</span><h1><span class="disp">'+p.t+'</span></h1>'+(id==='noort61'?'<em class="wip">Lopend project · 2026</em>':'')+'</section>'+
+'<div class="pj-cover">'+S('cover','hoofdfoto van het project')+'</div>'+
+'<dl class="facts"><div><dt>Opdrachtgever</dt><dd>'+p.klant+'</dd></div><div><dt>Locatie</dt><dd>'+p.loc+'</dd></div><div><dt>Duur</dt><dd>'+p.dur+'</dd></div><div><dt>Mijn rol</dt><dd>'+p.rol+'</dd></div><div><dt>Leerjaar</dt><dd>'+(p.jaar||'Leerjaar 1')+'</dd></div></dl>'+
+'<section class="step intro-s"><div class="wrap step-g"><div><span class="num">intro</span><h2><span class="disp">Introductie</span></h2></div><div><p class="lead ed" data-ed="title" contenteditable="true" data-ph="Schrijf hier een korte, pakkende openingszin…"></p><div class="small ed" data-ed="body" contenteditable="true" data-ph="Vertel hier over het project: waar het om ging, wat je wilde bereiken en wat het bijzonder maakte."></div><span class="ed-hint">klik om te schrijven · wordt automatisch bewaard</span></div></div></section>'+
+'<section class="step"><div class="wrap step-g"><div><span class="num">01</span><h2><span class="disp">De opdracht</span></h2></div><div><p class="lead">'+p.vraag+'</p><p class="small">'+p.vraagTxt+'</p></div></div></section>'+
+'<section class="step brief scal-t scal-b" style="--sc:var(--pink)"><div class="wrap step-g"><div><span class="num">02</span><h2><span class="disp">De briefing</span></h2></div><div><p class="small" style="margin-top:0">Waar het ontwerp aan moest voldoen:</p><ul>'+p.brief.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul></div></div></section>'+
+'<section class="step"><div class="wrap"><div class="step-g"><div><span class="num">03</span><h2><span class="disp">Onderzoek</span></h2></div><div><p class="small" style="margin-top:-24px;font-size:15px">'+p.onderzoek+'</p></div></div><div class="res-pics rp-w"><div class="ph wide"><image-slot id="st-pj-'+id+'-r4" placeholder="onderzoek liggend" fit="cover"></image-slot></div>'+S('r2','onderzoek 2')+S('r3','onderzoek 3')+'</div></div></section>'+
+'<section class="step mood scal-t scal-b" style="--sc:var(--blue)"><div class="wrap"><div class="step-g"><div><span class="num">04</span><h2><span class="disp">Sfeerbeelden</span></h2></div><div><p class="lead">'+p.sfeer+'</p><div class="palette">'+p.pal.map(function(c){return '<span style="background:'+c+'"></span>'}).join('')+'</div></div></div><div class="mood-g">'+S('m1','moodboard')+S('m2','sfeer')+S('m3','materiaal')+S('m4','sfeer')+S('m5','detail')+S('m6','kleur')+'</div></div></section>'+
+'<section class="step"><div class="wrap"><div class="step-g"><div><span class="num">05</span><h2><span class="disp">Eindresultaat</span></h2></div><div><p class="lead">'+p.eind+'</p></div></div><div class="final"><div class="ph big"><image-slot id="st-pj-'+id+'-e1" placeholder="eindresultaat" fit="cover"></image-slot></div><div class="ph sm"><image-slot id="st-pj-'+id+'-e2" placeholder="detail" fit="cover"></image-slot></div><div class="ph sm"><image-slot id="st-pj-'+id+'-e3" placeholder="detail" fit="cover"></image-slot></div></div></div></section>'+
+'<section class="client"><div class="quote"><span class="num" style="font-size:34px">06 · wat de klant vond</span><span class="disp">\u201C'+p.quote+'\u201D</span><p class="small">'+p.quoteTxt+'</p><div class="scr">'+p.wie+'</div></div></section>'+
+'<nav class="wrap pj-next"><a class="n" href="'+L(prev)+'"><small>← vorig project</small><b>'+PROJ[prev].t+'</b></a><a class="btn" href="Olivia - Strik Projecten.html">Alle projecten</a><a class="n r" href="'+L(next)+'"><small>volgend project →</small><b>'+PROJ[next].t+'</b></a></nav>';
+</script>
+<footer class="footer scal-t">
+<div class="wrap foot-g">
+<div class="foot-nav"><h3><span class="disp">Navigeer</span></h3><ul><li><a href="Olivia - Strik.html#hero">Home</a></li><li><a href="Olivia - Strik Projecten.html">Werk</a></li><li><a href="Olivia - Strik.html#about">Over mij</a></li><li><a href="Olivia - Strik.html#contact">Contact</a></li><li><a href="Olivia - Strik.html#skills">Skills</a></li></ul></div>
+<div class="foot-logo"><div class="mono"><span class="bw"></span><span class="ov">os</span></div><span class="disp">Olivia Sophia</span><small>Interieur styling</small><span class="scr">Styling, Sfeer &amp; Vormgeving</span></div>
+<div class="foot-r"><div class="grid"><div class="ph"><image-slot id="st-f1" placeholder="foto" fit="cover"></image-slot></div><div class="ph"><image-slot id="st-f2" placeholder="foto" fit="cover"></image-slot></div><div class="ph"><image-slot id="st-f3" placeholder="foto" fit="cover"></image-slot></div><div class="ph"><image-slot id="st-f4" placeholder="foto" fit="cover"></image-slot></div></div><span class="vt sc">tot snel!</span></div>
+</div>
+<div class="foot-line"><span>Olivia Sophia · Nimeto Utrecht</span><span>© 2026</span></div>
+</footer>
+<script>
+(function(){var K='st-pj-intro-'+id,v={};try{v=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+document.querySelectorAll('.ed').forEach(function(el){var f=el.dataset.ed;if(v[f])el.innerHTML=v[f];
+el.addEventListener('input',function(){v[f]=el.innerText.trim()?el.innerHTML:'';if(!v[f])el.innerHTML='';try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}});
+el.addEventListener('paste',function(e){e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text'))});});})();
+</script>
+<script>
+(function(){var n=document.querySelector('.nav'),last=scrollY,acc=0;
+addEventListener('scroll',function(){var y=scrollY,d=y-last;last=y;
+if(y<120){n.classList.remove('nav-hide');acc=0;return}
+acc=(d>0)===(acc>0)?acc+d:d;
+if(acc>40)n.classList.add('nav-hide');else if(acc<-40)n.classList.remove('nav-hide')},{passive:true});})();
+</script>
+<script src="edit-text.js?v=2"></script>
+<script src="image-slot.js?v=8"></script>
+<script>
+document.querySelectorAll('image-slot').forEach(function(slot){
+var host=slot.closest('.ph')||slot.parentElement;
+var bar=document.createElement('div');bar.className='slot-ctl';
+bar.innerHTML='<button type="button" data-a="rep">↻ vervang</button><button type="button" class="rem" data-a="rem">✕</button>';
+host.appendChild(bar);
+var rib=host.closest('.ribbon'),orig=slot.getAttribute('fit')||'cover';
+function setCut(on){host.classList.toggle('cut',on);if(rib)rib.classList.toggle('cut',on);if(on){if(slot.getAttribute('fit')!=='contain')slot.setAttribute('fit','contain')}else if(slot.getAttribute('fit')!==orig)slot.setAttribute('fit',orig)}
+function checkAlpha(){var im=slot.shadowRoot&&slot.shadowRoot.querySelector('img[part=image]');var src=im&&im.getAttribute('src');
+if(!slot.hasAttribute('data-filled')||!src){setCut(false);return}
+if(slot._alphaSrc===src)return;slot._alphaSrc=src;
+var t=new Image();t.onload=function(){var W=64,H=Math.max(1,Math.round(64*t.height/t.width)),c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.drawImage(t,0,0,W,H);
+try{var d=x.getImageData(0,0,W,H).data,n=0;for(var i=3;i<d.length;i+=4)if(d[i]<200)n++;setCut(n/(W*H)>.02)}catch(e){setCut(false)}};t.src=src}
+var sync=function(){bar.style.display=slot.hasAttribute('data-filled')?'flex':'none';setTimeout(checkAlpha,60)};sync();
+new MutationObserver(sync).observe(slot,{attributes:true,attributeFilter:['data-filled']});
+bar.addEventListener('click',function(e){var a=e.target.getAttribute('data-a');if(!a)return;e.preventDefault();e.stopPropagation();var sr=slot.shadowRoot;if(!sr)return;
+if(a==='rep'){var i=sr.querySelector('input[type=file]');if(i)i.click()}
+if(a==='rem'){var b=sr.querySelector('[data-act=clear]');if(b)b.click()}});
+});
+
+(function(){
+var KEY='st-pj-move-'+(window.PROJ_ID||'buitenkamer'),st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function apply(el){var v=st[el.dataset.mv]||{};el.style.translate=(v.x||0)+'px '+(v.y||0)+'px';el.style.scale=v.s||1;el.style.rotate=(v.r||0)+'deg';if(v.z)el.style.zIndex=v.z;else el.style.zIndex=''}
+var zTop=Object.keys(st).reduce(function(m,k){return Math.max(m,st[k].z||0)},10);
+document.querySelectorAll('.ph').forEach(function(ph){
+if(ph.classList.contains('hero-bg'))return;
+var el=ph.closest('.ribbon')||ph;if(el.dataset.mv)return;
+var slot=ph.querySelector('image-slot');el.dataset.mv=slot?slot.id:'mv'+Math.random();
+el.classList.add('mv');if(getComputedStyle(el).position==='static')el.style.position='relative';
+el.insertAdjacentHTML('beforeend','<button type="button" class="mv-h rot" title="draaien (shift = per 15°)">↻</button><button type="button" class="mv-h scl" title="groter / kleiner">⤡</button><button type="button" class="mv-h rst" title="terugzetten">⟲</button>');
+apply(el);
+el.addEventListener('pointerdown',function(e){
+if(e.button!==0||e.target.closest('.slot-ctl')||e.target.classList.contains('rst'))return;
+var mode=e.target.classList.contains('rot')?'rot':e.target.classList.contains('scl')?'scl':'move';
+var v=st[el.dataset.mv]=st[el.dataset.mv]||{};
+var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+var sx=e.clientX,sy=e.clientY,ox=v.x||0,oy=v.y||0,os=v.s||1,orr=v.r||0,moved=mode!=='move';
+var a0=Math.atan2(sy-cy,sx-cx),d0=Math.hypot(sx-cx,sy-cy)||1;
+if(mode!=='move'){e.preventDefault();e.stopPropagation()}
+function mv(ev){
+if(!moved){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<5)return;moved=true}
+ev.preventDefault();if(!el.classList.contains('dragging')){el.classList.add('dragging');v.z=++zTop}
+if(mode==='move'){var dx=ev.clientX-sx,dy=ev.clientY-sy;if(ev.shiftKey){if(Math.abs(dx)>Math.abs(dy))dy=0;else dx=0}v.x=ox+dx;v.y=oy+dy}
+else if(mode==='rot'){v.r=orr+(Math.atan2(ev.clientY-cy,ev.clientX-cx)-a0)*180/Math.PI;if(ev.shiftKey)v.r=Math.round(v.r/15)*15}
+else{v.s=Math.max(.3,Math.min(3,os*Math.hypot(ev.clientX-cx,ev.clientY-cy)/d0))}
+apply(el)}
+function up(){removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);el.classList.remove('dragging');
+if(moved){save();var k=function(c){c.stopPropagation();c.preventDefault();removeEventListener('click',k,true)};addEventListener('click',k,true);setTimeout(function(){removeEventListener('click',k,true)},60)}}
+addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+el.querySelector('.rst').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();delete st[el.dataset.mv];save();apply(el)});
+el.addEventListener('dragstart',function(e){e.preventDefault()});
+});
+var bar=document.createElement('div');bar.className='mv-bar';bar.innerHTML='<button type="button">Alle foto\'s terugzetten</button>';document.body.appendChild(bar);
+bar.firstChild.addEventListener('click',function(){if(!confirm('Alle foto\'s terug op hun oorspronkelijke plek zetten?'))return;st={};save();document.querySelectorAll('.mv').forEach(apply)});
+})();
+</script>
+<script src="frames.js?v=8"></script>
+<script src="cursor.js?v=3"></script>
+</body>
+</html>
