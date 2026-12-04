@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="nl">
 <head>
-<script src="store-v2.js?v=1"></script>
+<script src="site-state.js?v=1"></script>
+<script src="store-v2.js?v=2"></script>
 <script src="public.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,8 +25,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Mrs+Saint+Delafield&amp;family=Jost:wght@300;400;500&amp;display=swap">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&family=Jost:wght@300;400;500&display=swap');
 :root{--pink:#f9e3e3;--pink-d:#e7b9bb;--sage:#9eaa84;--sage-l:#dcdfcf;--blue:#c3d1e0;--blue-d:#a9bccf;--cream:#f9f6ef;--ink:#2b2522;--soft:#5b524c}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -274,7 +275,7 @@ acc=(d>0)===(acc>0)?acc+d:d;
 if(acc>40)n.classList.add('nav-hide');else if(acc<-40)n.classList.remove('nav-hide')},{passive:true});})();
 </script>
 <script src="edit-text.js?v=2"></script>
-<script src="image-slot.js?v=8"></script>
+<script src="image-slot.js?v=9"></script>
 <script>
 document.querySelectorAll('image-slot').forEach(function(slot){
 var host=slot.closest('.ph')||slot.parentElement;
@@ -285,7 +286,7 @@ var rib=host.closest('.ribbon'),orig=slot.getAttribute('fit')||'cover';
 function setCut(on){host.classList.toggle('cut',on);if(rib)rib.classList.toggle('cut',on);if(on){if(slot.getAttribute('fit')!=='contain')slot.setAttribute('fit','contain')}else if(slot.getAttribute('fit')!==orig)slot.setAttribute('fit',orig)}
 function checkAlpha(){var im=slot.shadowRoot&&slot.shadowRoot.querySelector('img[part=image]');var src=im&&im.getAttribute('src');
 if(!slot.hasAttribute('data-filled')||!src){setCut(false);return}
-if(slot._alphaSrc===src)return;slot._alphaSrc=src;
+if(slot._imgAlpha!=null){setCut(slot._imgAlpha);return}if(slot._alphaSrc===src)return;slot._alphaSrc=src;
 var t=new Image();t.onload=function(){var W=64,H=Math.max(1,Math.round(64*t.height/t.width)),c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.drawImage(t,0,0,W,H);
 try{var d=x.getImageData(0,0,W,H).data,n=0;for(var i=3;i<d.length;i+=4)if(d[i]<200)n++;setCut(n/(W*H)>.02)}catch(e){setCut(false)}};t.src=src}
 var sync=function(){bar.style.display=slot.hasAttribute('data-filled')?'flex':'none';setTimeout(checkAlpha,60)};sync();
@@ -335,7 +336,7 @@ bar.firstChild.addEventListener('click',function(){if(!confirm('Alle foto\'s ter
 <script>
 document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('.pcard').forEach(function(c){c.hidden=!(f==='all'||c.dataset.cat===f)})})});
 </script>
-<script src="frames.js?v=8"></script>
+<script src="frames.js?v=9"></script>
 <script>
 document.querySelectorAll('[data-href]').forEach(function(c){
 function go(){if(document.body.classList.contains('tx-on'))return;location.href=c.dataset.href}

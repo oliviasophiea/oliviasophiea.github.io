@@ -60,7 +60,7 @@ place(el,it)}
 function up(){removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);el.classList.remove('drag');
 if(moved){it.z=maxZ()+1;place(el,it);save();var k=function(c){c.stopPropagation();c.preventDefault();removeEventListener('click',k,true)};addEventListener('click',k,true);setTimeout(function(){removeEventListener('click',k,true)},60)}}
 addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up)}
-function alphaCheck(el){var it=el._it,slot=el.querySelector('image-slot'),src=slotSrc(slot)||it.src;if(!src||it.alphaFor===src)return;
+function alphaCheck(el){if(!(window.omelette&&window.omelette.writeFile))return;var it=el._it,slot=el.querySelector('image-slot'),src=slotSrc(slot)||it.src;if(!src||it.alphaFor===src)return;
 var t=new Image();t.onload=function(){var W=64,H=Math.max(1,Math.round(64*t.height/t.width)),c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.drawImage(t,0,0,W,H);
 try{var d=x.getImageData(0,0,W,H).data,n=0;for(var i=3;i<d.length;i+=4)if(d[i]<200)n++;it.alphaFor=src;if(n/(W*H)>.02&&it.s!=='none'){it.s='none';slot.setAttribute('fit','contain');place(el,it)}save()}catch(e){}};t.src=src}
 function copyOf(el){

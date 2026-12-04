@@ -92,6 +92,14 @@
   }
   function loadOne(id) {
     if (!id || perState[id]) return;
+    // Publieke site: alle fotoverwijzingen staan al in site-state.js (window.__IMG).
+    if (window.__IMG) {
+      const v = window.__IMG[id];
+      if (!localSet.has(id)) { if (v) slots[id] = v; else delete slots[id]; }
+      perState[id] = 'done';
+      Promise.resolve().then(() => subs.forEach((fn) => fn()));
+      return;
+    }
     perState[id] = 'loading';
     if (!slots[id]) { const b = backup(id); if (b) slots[id] = b; }
     Promise.all([
@@ -229,7 +237,7 @@
       root.innerHTML =
         '<style>' + stylesheet + '</style>' +
         '<div class="frame" part="frame">' +
-        '  <img part="image" alt="" draggable="false" style="display:none">' +
+        '  <picture><source type="image/avif"><img part="image" alt="" draggable="false" loading="lazy" decoding="async" style="display:none"></picture>' +
         '  <div class="empty" part="empty">' + icon +
         '    <div class="cap"></div>' +
         '    <div class="sub">or <u>browse files</u></div></div>' +
@@ -246,6 +254,7 @@
       this._frame = root.querySelector('.frame');
       this._ring = root.querySelector('.ring');
       this._img = root.querySelector('.frame img');
+      this._avif = root.querySelector('.frame source');
       this._empty = root.querySelector('.empty');
       this._cap = root.querySelector('.cap');
       this._sub = root.querySelector('.sub');
@@ -566,6 +575,17 @@
       else { this._local = v; }
     }
 
+    _setSizes(m) {
+      const fw = this.clientWidth, fh = this.clientHeight;
+      let w = fw;
+      if (fw && fh && (this.getAttribute('fit') || 'cover') === 'cover') {
+        const s = this._view && Number.isFinite(this._view.s) ? this._view.s : 1;
+        w = m.w * Math.max(fw / m.w, fh / m.h) * s;
+      }
+      const v = w ? Math.ceil(w) + 'px' : '50vw';
+      if (this._img.sizes !== v) { this._avif.sizes = v; this._img.sizes = v; }
+    }
+
     _render() {
       // Shape / mask. Presets use border-radius so the dashed ring can
       // follow the rounded outline; clip-path is only applied for an
@@ -595,7 +615,7 @@
       // data:image/ URLs from it. The `src` attribute is author-controlled
       // (Claude wrote it into the HTML) so it passes through unchanged.
       let stored = this.id ? getSlot(this.id) : this._local;
-      if (stored && stored.u && !/^data:image\//i.test(stored.u)) stored = null;
+      if (stored && stored.u && !/^(data:image\/|img:)/i.test(stored.u)) stored = null;
       const srcAttr = this.getAttribute('src') || '';
       this._userUrl = (stored && stored.u) || null;
       const url = this._userUrl || srcAttr;
@@ -611,9 +631,23 @@
       // Toggle via style.display — the [hidden] attribute alone loses to
       // the display:flex / display:block rules in the stylesheet above.
       if (url) {
-        if (this._img.getAttribute('src') !== url) {
-          this._img.src = url;
-          this._ghost.src = url;
+        const m = /^img:/.test(url) && window.__IMGS && window.__IMGS[url.slice(4)];
+        this._imgAlpha = m ? m.a : null;
+        if (m) this._setSizes(m);
+        if (this._cur !== url) {
+          this._cur = url;
+          if (m) {
+            const h = url.slice(4), set = (ext) => m.v.map((w) => `img/${h}-${w}.${ext} ${w}w`).join(', ');
+            this._avif.srcset = set('avif');
+            this._img.srcset = set('webp');
+            this._img.src = `img/${h}-${m.w}.webp`;
+            if (editable) this._ghost.src = this._img.src;
+          } else {
+            this._avif.removeAttribute('srcset');
+            this._img.removeAttribute('srcset');
+            this._img.src = url;
+            this._ghost.src = url;
+          }
         }
         this._img.style.display = 'block';
         this._empty.style.display = 'none';
@@ -622,6 +656,10 @@
         this._applyView();
       } else {
         this._img.style.display = 'none';
+        this._cur = null;
+        this._imgAlpha = null;
+        this._avif.removeAttribute('srcset');
+        this._img.removeAttribute('srcset');
         this._img.removeAttribute('src');
         this._ghost.removeAttribute('src');
         this._empty.style.display = 'flex';

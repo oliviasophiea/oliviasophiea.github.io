@@ -11,7 +11,7 @@ function managed(st,k){try{return st===window.localStorage&&typeof k==='string'&
 function load(n){
 if(Object.prototype.hasOwnProperty.call(cache,n))return cache[n];
 var v=null,found=false;
-try{var x=new XMLHttpRequest();x.open('GET',fn(n),false);try{x.setRequestHeader('Cache-Control','no-cache')}catch(e){}x.send();
+if(window.__ST){var f=fn(n);if(Object.prototype.hasOwnProperty.call(window.__ST,f)){v=window.__ST[f];found=true}}else try{var x=new XMLHttpRequest();x.open('GET',fn(n),false);try{x.setRequestHeader('Cache-Control','no-cache')}catch(e){}x.send();
 if(x.status===200){var j=JSON.parse(x.responseText);if(j&&'v' in j){v=j.v;found=true}}}catch(e){}
 if(!found){try{v=g.call(window.localStorage,n)}catch(e){v=null}}
 cache[n]=v;return v}

@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="nl">
 <head>
-<script src="store-v2.js?v=1"></script>
+<script src="site-state.js?v=1"></script>
+<script src="store-v2.js?v=2"></script>
 <script src="public.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,9 +25,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Mrs+Saint+Delafield&amp;family=Jost:wght@300;400;500&amp;display=swap">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://oliviasophia.nl/#website", "url": "https://oliviasophia.nl/", "name": "Olivia Sophia", "inLanguage": "nl-NL", "publisher": {"@id": "https://oliviasophia.nl/#person"}}, {"@type": "Person", "@id": "https://oliviasophia.nl/#person", "name": "Olivia Sophia", "url": "https://oliviasophia.nl/", "jobTitle": "Student interieurstyling", "email": "mailto:contact.oliviablok@gmail.com", "image": "https://oliviasophia.nl/og/mout.jpg", "knowsAbout": ["Interieurstyling", "Interieurontwerp", "Moodboards", "Kleur en materiaal"], "sameAs": ["https://www.instagram.com/oliviasophia.444/", "https://nl.pinterest.com/Oliviasophiea/"]}]}</script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&family=Jost:wght@300;400;500&display=swap');
 :root{--pink:#f9e3e3;--pink-d:#e7b9bb;--sage:#9eaa84;--sage-l:#dcdfcf;--blue:#c3d1e0;--blue-d:#a9bccf;--cream:#f9f6ef;--ink:#2b2522;--soft:#5b524c}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -390,11 +391,11 @@ image-slot::part(frame),image-slot::part(ring){border-radius:0!important}
 <div class="kaft-in">
 <div class="kaft-spine" aria-hidden="true"></div>
 <div class="kaft-band" aria-hidden="true"></div>
-<img class="kaft-kant" src="assets/kant.png" alt="" aria-hidden="true">
-<div class="kaft-charm c1" data-drag="charm-hart" title="sleep om te verplaatsen"><img src="assets/charm-hart.png" alt="" aria-hidden="true"></div>
-<div class="kaft-charm c2" data-drag="charm-vlinder" title="sleep om te verplaatsen"><img src="assets/charm-vlinder.png" alt="" aria-hidden="true"></div>
+<img class="kaft-kant" src="assets/kant.webp" alt="" aria-hidden="true">
+<div class="kaft-charm c1" data-drag="charm-hart" title="sleep om te verplaatsen"><img src="assets/charm-hart.webp" alt="" aria-hidden="true"></div>
+<div class="kaft-charm c2" data-drag="charm-vlinder" title="sleep om te verplaatsen"><img src="assets/charm-vlinder.webp" alt="" aria-hidden="true"></div>
 <div class="kaft-pols">
-<div class="ribbon kp kp1"><div class="ph" style="height:100%"><image-slot id="st-kaft-1" placeholder="foto van je werk" fit="cover"></image-slot></div><img class="kaft-klem" src="assets/klem.png" alt="" aria-hidden="true"></div>
+<div class="ribbon kp kp1"><div class="ph" style="height:100%"><image-slot id="st-kaft-1" placeholder="foto van je werk" fit="cover"></image-slot></div><img class="kaft-klem" src="assets/klem.webp" alt="" aria-hidden="true"></div>
 <div class="ribbon kp kp2"><div class="ph" style="height:100%"><image-slot id="st-kaft-2" placeholder="foto van je werk" fit="cover"></image-slot></div></div>
 </div>
 <div class="kaft-title" data-drag="kaft-title" title="sleep om te verplaatsen"><h1><span class="disp">Interieur</span><span class="disp">Portfolio</span></h1></div>
@@ -421,12 +422,12 @@ image-slot::part(frame),image-slot::part(ring){border-radius:0!important}
 <section id="about" class="about ab2">
 <div class="ab2-g">
 <div class="ab2-strip-col">
-<img class="ab2-kant" src="assets/kant.png" alt="" aria-hidden="true">
+<img class="ab2-kant" loading="lazy" src="assets/kant.webp" alt="" aria-hidden="true">
 <div class="ribbon ab2-strip">
 <div class="ph"><image-slot id="st-ab-s1" placeholder="foto 1" fit="cover"></image-slot></div>
 <div class="ph"><image-slot id="st-ab-s2" placeholder="foto 2" fit="cover"></image-slot></div>
 <div class="ph"><image-slot id="st-ab-s3" placeholder="foto 3" fit="cover"></image-slot></div>
-<img class="ab2-klem" src="assets/klem.png" alt="" aria-hidden="true">
+<img class="ab2-klem" loading="lazy" src="assets/klem.webp" alt="" aria-hidden="true">
 </div>
 </div>
 <div class="about-copy ab2-copy">
@@ -529,7 +530,7 @@ image-slot::part(frame),image-slot::part(ring){border-radius:0!important}
 <div class="btn-row"><a href="mailto:contact.oliviablok@gmail.com" class="btn">Stuur me een mail</a><a href="assets/cv-olivia-blok.pdf" class="btn cv-btn" style="background:#fff" target="_blank" rel="noopener">Download mijn cv</a></div>
 <div class="btn-row"><a href="https://www.instagram.com/oliviasophia.444/" class="btn" target="_blank" rel="noopener noreferrer">Mijn Instagram</a><a href="https://nl.pinterest.com/Oliviasophiea/" class="btn pin-btn" target="_blank" rel="noopener noreferrer">Mijn Pinterest</a></div>
 </div>
-<div class="ct2-pol-col"><div class="ribbon ct2-pol"><div class="ph" style="height:100%"><image-slot id="st-ct" placeholder="foto van Olivia" fit="cover"></image-slot></div><img class="ab2-klem" src="assets/klem.png" alt="" aria-hidden="true"></div></div>
+<div class="ct2-pol-col"><div class="ribbon ct2-pol"><div class="ph" style="height:100%"><image-slot id="st-ct" placeholder="foto van Olivia" fit="cover"></image-slot></div><img class="ab2-klem" loading="lazy" src="assets/klem.webp" alt="" aria-hidden="true"></div></div>
 </div>
 </section>
 
@@ -543,7 +544,7 @@ image-slot::part(frame),image-slot::part(ring){border-radius:0!important}
 </footer>
 
 <script src="edit-text.js?v=2"></script>
-<script src="image-slot.js?v=8"></script>
+<script src="image-slot.js?v=9"></script>
 <script>
 document.querySelectorAll('image-slot').forEach(function(slot){
 var host=slot.closest('.ph')||slot.parentElement;
@@ -554,7 +555,7 @@ var rib=host.closest('.ribbon'),orig=slot.getAttribute('fit')||'cover';
 function setCut(on){host.classList.toggle('cut',on);if(rib)rib.classList.toggle('cut',on);if(on){if(slot.getAttribute('fit')!=='contain')slot.setAttribute('fit','contain')}else if(slot.getAttribute('fit')!==orig)slot.setAttribute('fit',orig)}
 function checkAlpha(){var im=slot.shadowRoot&&slot.shadowRoot.querySelector('img[part=image]');var src=im&&im.getAttribute('src');
 if(!slot.hasAttribute('data-filled')||!src){setCut(false);return}
-if(slot._alphaSrc===src)return;slot._alphaSrc=src;
+if(slot._imgAlpha!=null){setCut(slot._imgAlpha);return}if(slot._alphaSrc===src)return;slot._alphaSrc=src;
 var t=new Image();t.onload=function(){var W=64,H=Math.max(1,Math.round(64*t.height/t.width)),c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.drawImage(t,0,0,W,H);
 try{var d=x.getImageData(0,0,W,H).data,n=0;for(var i=3;i<d.length;i+=4)if(d[i]<200)n++;setCut(n/(W*H)>.02)}catch(e){setCut(false)}};t.src=src}
 var sync=function(){bar.style.display=slot.hasAttribute('data-filled')?'flex':'none';setTimeout(checkAlpha,60)};sync();
@@ -638,7 +639,7 @@ function lab(){b.textContent=document.body.classList.contains('kaft-off')?'toon 
 b.addEventListener('click',function(){var off=document.body.classList.toggle('kaft-off');try{localStorage.setItem('st-voorkant',off?'oud':'kaft')}catch(e){}lab();scrollTo(0,0)});
 lab();document.body.appendChild(b)})();
 </script>
-<script src="frames.js?v=8"></script>
+<script src="frames.js?v=9"></script>
 <script>
 document.querySelectorAll('[data-href]').forEach(function(c){
 var tm=null;function go(){if(document.body.classList.contains('tx-on'))return;location.href=c.dataset.href}
