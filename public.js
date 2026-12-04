@@ -5,7 +5,7 @@ var ID={"":"Olivia%20-%20Strik.html","index":"Olivia%20-%20Strik.html","projecte
 var slug=location.pathname.split("/").pop().replace(/\.html$/,"");window.PAGE_ID=ID.hasOwnProperty(slug)?ID[slug]:slug;
 try{sessionStorage.setItem('tx-hint','1')}catch(e){}
 var css=document.createElement('style');
-css.textContent='.tx-bar,.tx-hint,.ff-bar,.ff-h,.mv-h,.mv-bar,.dg-h,.vk-btn,.slot-ctl,.deco-bar,.ff-toast{display:none!important}.ff.sel,.mv.sel{outline:none!important}.mv,.mv:hover,[data-drag],[data-drag]:hover,.kaft [data-drag]:hover{outline:none!important;cursor:auto!important}';
+css.textContent='.tx-bar,.tx-hint,.ff-bar,.ff-h,.mv-h,.mv-bar,.dg-h,.vk-btn,.slot-ctl,.deco-bar,.ff-toast{display:none!important}.ff.sel,.mv.sel{outline:none!important}.mv,.mv:hover,[data-drag],[data-drag]:hover,.kaft [data-drag]:hover{outline:none!important;cursor:auto!important}.mv,.ff,[data-drag],image-slot{touch-action:auto!important}image-slot::part(image){touch-action:auto!important}';
 document.head.appendChild(css);
 document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[data-drag],[title="sleep om te verplaatsen"]').forEach(function(el){el.removeAttribute('title')})});
 function editable(t){return t&&t.closest&&t.closest('.mv,.ff,[data-drag]')}
